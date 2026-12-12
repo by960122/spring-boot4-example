@@ -1,0 +1,24 @@
+### 基于接口服务
+#GET http://127.0.0.1:8090/ping
+# keytool -genkeypair -alias self-signed -keyalg RSA -keysize 2048 -validity 365 -keystore keystore.p12 -storetype PKCS12 -dname "CN=localhost"
+# 输入密码即可 By96o122
+GET https://127.0.0.1:7443/ping
+
+### 对象体json转换
+POST https://127.0.0.1:7443/user
+Content-Type: application/json
+Authorization: xxx
+
+{
+  "age": 666,
+  "user_name": ""
+}
+
+### 动态主备数据源
+GET https://127.0.0.1:7443/master
+Content-Type: application/json
+Authorization: xxx
+
+### 动态主备数据源
+GET https://127.0.0.1:7443/slave
+Content-Type: application/json

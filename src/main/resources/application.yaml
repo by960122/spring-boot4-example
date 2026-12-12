@@ -1,0 +1,48 @@
+spring:
+  application:
+    name: spring-boot4-example
+  # Boot 3.2+ 一行配置开启虚拟线程: 自动装配基于虚拟线程的 SimpleAsyncTaskScheduler,
+  # Tomcat 请求处理也切换到虚拟线程, 无需手动声明 TaskScheduler Bean (见 SchedulerConfig 注释)
+  threads:
+    virtual:
+      enabled: true
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+    default-property-inclusion: NON_EMPTY
+    property-naming-strategy: SNAKE_CASE
+  datasource:
+    dynamic:
+      primary: master
+      strict: false
+      datasource:
+        master:
+          driver-class-name: com.mysql.cj.jdbc.Driver
+          url: jdbc:mysql://127.0.0.1:3306/mysql_master?serverTimezone=Asia/Shanghai
+          username: root
+          password: By96o122
+        slave:
+          driver-class-name: com.mysql.cj.jdbc.Driver
+          url: jdbc:mysql://127.0.0.1:3306/mysql_slave?serverTimezone=Asia/Shanghai
+          username: root
+          password: By96o122
+
+mybatis:
+  mapper-locations:
+    - classpath:mapper/*.xml
+  type-aliases-package:
+    - com.example.model
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+#    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
+
+server:
+#  port: 8090
+  port: 7443
+  ssl:
+    enabled: true
+    key-store: classpath:keystore.p12
+    key-store-password: By96o122
+    key-store-type: PKCS12
+    key-alias: self-signed
